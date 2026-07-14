@@ -1,0 +1,46 @@
+=== Step 1: alpha sweep at n_qubits=8 (seed=100 validation only) ===
+  alpha=0.0: val_ssim=0.7938 (epoch 65), 220.8s
+  alpha=0.05: val_ssim=0.7982 (epoch 55), 175.1s
+  alpha=0.1: val_ssim=0.7968 (epoch 65), 175.7s
+  alpha=0.2: val_ssim=0.7904 (epoch 55), 202.7s
+  alpha=0.3: val_ssim=0.7853 (epoch 55), 192.2s
+  alpha=0.5: val_ssim=0.7736 (epoch 130), 269.7s
+  alpha=1.0: val_ssim=0.3073 (epoch 85), 190.1s
+  -> best alpha: 0.05
+
+=== Step 2: 5-seed confirmation at n_qubits=8 ===
+
+--- seed=101 ---
+  CCAE-8q: best_epoch=150, mean SSIM=0.7189, mean PSNR=16.84, train 101.5s, params=36233
+  QCAE-8q: best_epoch=40, mean SSIM=0.2514, mean PSNR=10.94, train 238.7s, params=36281
+  Hybrid-QCAE-sum-8q: best_epoch=105, mean SSIM=0.7243, mean PSNR=16.41, train 208.0s, params=36281
+
+--- seed=102 ---
+  CCAE-8q: best_epoch=150, mean SSIM=0.7390, mean PSNR=16.80, train 97.5s, params=36233
+  QCAE-8q: best_epoch=75, mean SSIM=0.2702, mean PSNR=11.01, train 196.2s, params=36281
+  Hybrid-QCAE-sum-8q: best_epoch=85, mean SSIM=0.7007, mean PSNR=16.24, train 202.0s, params=36281
+
+--- seed=103 ---
+  CCAE-8q: best_epoch=150, mean SSIM=0.7437, mean PSNR=17.05, train 121.4s, params=36233
+  QCAE-8q: best_epoch=45, mean SSIM=0.2676, mean PSNR=11.02, train 313.9s, params=36281
+  Hybrid-QCAE-sum-8q: best_epoch=100, mean SSIM=0.7107, mean PSNR=16.04, train 236.4s, params=36281
+
+--- seed=104 ---
+  CCAE-8q: best_epoch=145, mean SSIM=0.7529, mean PSNR=17.22, train 84.3s, params=36233
+  QCAE-8q: best_epoch=105, mean SSIM=0.2840, mean PSNR=11.04, train 214.2s, params=36281
+  Hybrid-QCAE-sum-8q: best_epoch=80, mean SSIM=0.7367, mean PSNR=16.91, train 205.3s, params=36281
+
+--- seed=105 ---
+  CCAE-8q: best_epoch=150, mean SSIM=0.7486, mean PSNR=17.03, train 110.6s, params=36233
+  QCAE-8q: best_epoch=75, mean SSIM=0.2431, mean PSNR=10.77, train 256.4s, params=36281
+  Hybrid-QCAE-sum-8q: best_epoch=65, mean SSIM=0.7219, mean PSNR=16.66, train 258.7s, params=36281
+
+=== Step 3: paired significance tests (8-qubit models) ===
+  Hybrid-QCAE-sum-8q < CCAE-8q: mean 0.7189 vs 0.7406, t=-2.816, p=0.0480
+  Hybrid-QCAE-sum-8q > QCAE-8q: mean 0.7189 vs 0.2633, t=50.528, p=0.0000
+
+=== Also comparing 8-qubit Hybrid-sum against the ORIGINAL 4-qubit results ===
+  Hybrid-QCAE-sum-8q > CCAE (4-qubit run): mean 0.7189 vs 0.6929, t=2.620, p=0.0588
+  Hybrid-QCAE-sum-8q > Hybrid-QCAE-sum (4-qubit run): mean 0.7189 vs 0.6753, t=13.490, p=0.0002
+
+Total wall-clock time: 4281.0s. Saved to results/results_8qubit.json

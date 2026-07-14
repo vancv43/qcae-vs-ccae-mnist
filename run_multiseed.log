@@ -1,0 +1,49 @@
+=== Step 1: validation-based alpha sweep (seed=100) ===
+  alpha=0.0: best_val_ssim=0.7393 (epoch 120), test mean SSIM=0.6768, 111.8s
+  alpha=0.1: best_val_ssim=0.7472 (epoch 105), test mean SSIM=0.6834, 117.1s
+  alpha=0.2: best_val_ssim=0.7434 (epoch 120), test mean SSIM=0.6794, 94.7s
+  alpha=0.3: best_val_ssim=0.7470 (epoch 120), test mean SSIM=0.6787, 127.1s
+  alpha=0.4: best_val_ssim=0.7239 (epoch 90), test mean SSIM=0.6732, 158.1s
+  alpha=0.5: best_val_ssim=0.6985 (epoch 75), test mean SSIM=0.6309, 130.6s
+  alpha=0.7: best_val_ssim=0.6303 (epoch 90), test mean SSIM=0.5552, 181.5s
+  alpha=1.0: best_val_ssim=0.4808 (epoch 70), test mean SSIM=0.3911, 161.2s
+  -> best alpha by validation SSIM: 0.1
+
+=== Step 2: 5-seed comparison (fusion weight alpha=0.1) ===
+
+--- replicate seed=101 ---
+  CCAE: best_epoch=150, mean SSIM=0.6947, mean PSNR=16.15, train 107.0s, infer 26.34 ms/200-img batch
+  QCAE: best_epoch=80, mean SSIM=0.2861, mean PSNR=11.20, train 137.2s, infer 47.60 ms/200-img batch
+  Hybrid-QCAE-sum: best_epoch=115, mean SSIM=0.6787, mean PSNR=15.69, train 96.4s, infer 26.34 ms/200-img batch
+  Hybrid-QCAE-concat: best_epoch=85, mean SSIM=0.6330, mean PSNR=15.13, train 99.2s, infer 44.88 ms/200-img batch
+
+--- replicate seed=102 ---
+  CCAE: best_epoch=140, mean SSIM=0.6934, mean PSNR=16.18, train 60.4s, infer 18.06 ms/200-img batch
+  QCAE: best_epoch=135, mean SSIM=0.3235, mean PSNR=11.53, train 106.9s, infer 33.72 ms/200-img batch
+  Hybrid-QCAE-sum: best_epoch=135, mean SSIM=0.6683, mean PSNR=15.56, train 78.0s, infer 26.25 ms/200-img batch
+  Hybrid-QCAE-concat: best_epoch=85, mean SSIM=0.6547, mean PSNR=15.32, train 91.1s, infer 47.08 ms/200-img batch
+
+--- replicate seed=103 ---
+  CCAE: best_epoch=150, mean SSIM=0.7082, mean PSNR=16.34, train 55.9s, infer 17.90 ms/200-img batch
+  QCAE: best_epoch=50, mean SSIM=0.2954, mean PSNR=11.44, train 85.8s, infer 42.79 ms/200-img batch
+  Hybrid-QCAE-sum: best_epoch=140, mean SSIM=0.6664, mean PSNR=15.20, train 92.4s, infer 29.60 ms/200-img batch
+  Hybrid-QCAE-concat: best_epoch=120, mean SSIM=0.6429, mean PSNR=15.28, train 91.6s, infer 26.67 ms/200-img batch
+
+--- replicate seed=104 ---
+  CCAE: best_epoch=150, mean SSIM=0.6790, mean PSNR=15.96, train 74.0s, infer 17.11 ms/200-img batch
+  QCAE: best_epoch=150, mean SSIM=0.3078, mean PSNR=11.07, train 149.9s, infer 32.99 ms/200-img batch
+  Hybrid-QCAE-sum: best_epoch=110, mean SSIM=0.6842, mean PSNR=15.74, train 72.5s, infer 30.14 ms/200-img batch
+  Hybrid-QCAE-concat: best_epoch=75, mean SSIM=0.6894, mean PSNR=15.83, train 117.3s, infer 32.69 ms/200-img batch
+
+--- replicate seed=105 ---
+  CCAE: best_epoch=150, mean SSIM=0.6894, mean PSNR=16.33, train 107.8s, infer 15.37 ms/200-img batch
+  QCAE: best_epoch=145, mean SSIM=0.2765, mean PSNR=10.94, train 134.3s, infer 29.03 ms/200-img batch
+  Hybrid-QCAE-sum: best_epoch=90, mean SSIM=0.6789, mean PSNR=15.70, train 124.3s, infer 34.89 ms/200-img batch
+  Hybrid-QCAE-concat: best_epoch=100, mean SSIM=0.6640, mean PSNR=15.67, train 75.1s, infer 31.17 ms/200-img batch
+
+=== Step 3: paired significance tests (mean SSIM across seeds) ===
+  paired t-test Hybrid-QCAE-sum vs CCAE: t=-2.261, p=0.0866 (n=5 seeds)
+  paired t-test Hybrid-QCAE-sum vs QCAE: t=38.085, p=0.0000 (n=5 seeds)
+  paired t-test Hybrid-QCAE-sum vs Hybrid-QCAE-concat: t=2.238, p=0.0888 (n=5 seeds)
+
+Total wall-clock time: 3082.1s. Results saved to results/results_multiseed.json

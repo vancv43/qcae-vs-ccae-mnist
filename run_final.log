@@ -1,0 +1,31 @@
+train: (800, 28, 28), val: (160, 28, 28), test: (200, 28, 28)
+
+=== Training CCAE (with early stopping) ===
+  best epoch: 150/150 (val SSIM=0.6959), took 69.9s
+  sigma=0.25: SSIM=0.7041 PSNR=15.89 dB
+  sigma=0.5: SSIM=0.6923 PSNR=15.96 dB
+  sigma=0.75: SSIM=0.5856 PSNR=14.86 dB
+  sigma=1.0: SSIM=0.4380 PSNR=13.24 dB
+
+=== Training QCAE (with early stopping) ===
+  best epoch: 115/150 (val SSIM=0.5704), took 112.0s
+  sigma=0.25: SSIM=0.5512 PSNR=13.92 dB
+  sigma=0.5: SSIM=0.5853 PSNR=14.42 dB
+  sigma=0.75: SSIM=0.4782 PSNR=13.19 dB
+  sigma=1.0: SSIM=0.3898 PSNR=12.11 dB
+
+=== Training Hybrid-QCAE-sum (with early stopping) ===
+  best epoch: 140/150 (val SSIM=0.7394), took 114.9s
+  sigma=0.25: SSIM=0.7682 PSNR=16.99 dB
+  sigma=0.5: SSIM=0.7451 PSNR=16.61 dB
+  sigma=0.75: SSIM=0.6544 PSNR=14.94 dB
+  sigma=1.0: SSIM=0.5450 PSNR=13.45 dB
+
+=== Training Hybrid-QCAE-concat (with early stopping) ===
+  best epoch: 80/150 (val SSIM=0.7110), took 143.4s
+  sigma=0.25: SSIM=0.7350 PSNR=16.49 dB
+  sigma=0.5: SSIM=0.7085 PSNR=16.09 dB
+  sigma=0.75: SSIM=0.6069 PSNR=14.55 dB
+  sigma=1.0: SSIM=0.4853 PSNR=13.15 dB
+
+Total wall-clock time: 441.6s. Results saved to results/results_final.json

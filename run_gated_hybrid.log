@@ -1,0 +1,33 @@
+=== Stage A: screen p in {1,2} x gate_dim in {scalar,vector} (seed=100 val only) ===
+  p=1 gate_dim=scalar: val_ssim=0.3447 (epoch 115), 82.3s
+  p=1 gate_dim=vector: val_ssim=0.4044 (epoch 115), 72.2s
+  p=2 gate_dim=scalar: val_ssim=0.3077 (epoch 119), 135.7s
+  p=2 gate_dim=vector: val_ssim=0.3053 (epoch 116), 144.7s
+  -> best: p=1, gate_dim=vector
+
+=== Stage B: refine gate_init x loss weights x lr_q (seed=100 val only) ===
+  gate_init=0.05 (l1,ls)=(0.9,0.1) lr_q=0.0002: val_ssim=0.3513 (epoch 114), 119.3s
+  gate_init=0.05 (l1,ls)=(0.9,0.1) lr_q=0.0005: val_ssim=0.3501 (epoch 115), 93.7s
+  gate_init=0.05 (l1,ls)=(0.8,0.2) lr_q=0.0002: val_ssim=0.3839 (epoch 117), 93.1s
+  gate_init=0.05 (l1,ls)=(0.8,0.2) lr_q=0.0005: val_ssim=0.3762 (epoch 116), 76.9s
+  gate_init=0.1 (l1,ls)=(0.9,0.1) lr_q=0.0002: val_ssim=0.3511 (epoch 118), 84.4s
+  gate_init=0.1 (l1,ls)=(0.9,0.1) lr_q=0.0005: val_ssim=0.3486 (epoch 114), 114.4s
+  gate_init=0.1 (l1,ls)=(0.8,0.2) lr_q=0.0002: val_ssim=0.4038 (epoch 118), 101.4s
+  gate_init=0.1 (l1,ls)=(0.8,0.2) lr_q=0.0005: val_ssim=0.3858 (epoch 115), 154.1s
+  -> best: gate_init=0.1, (l1,ls)=(0.8,0.2), lr_q=0.0002, val_ssim=0.4038
+
+=== Stage C: 5-seed confirmation of best config ===
+best_cfg: {'p_layers': 1, 'gate_dim': 'vector', 'gate_init': 0.1, 'lr_c': 0.002, 'lr_q': 0.0002, 'lr_g': 0.005, 'wd': 1e-05, 'lambda1': 0.8, 'lambda_s': 0.2, 'lambda_g': 0.0001}
+  seed=101: best_epoch=115, gate=0.0973, mean SSIM=0.3591, mean PSNR=11.81, train 128.5s
+  seed=102: best_epoch=116, gate=0.1055, mean SSIM=0.1847, mean PSNR=11.19, train 73.2s
+  seed=103: best_epoch=117, gate=0.0990, mean SSIM=0.3532, mean PSNR=12.51, train 80.1s
+  seed=104: best_epoch=119, gate=0.0934, mean SSIM=0.3809, mean PSNR=12.55, train 78.7s
+  seed=105: best_epoch=119, gate=0.1009, mean SSIM=0.2828, mean PSNR=12.53, train 75.7s
+
+=== Stage D: paired significance tests vs existing models (same 5 seeds) ===
+  GatedHybrid < CCAE: mean 0.3122 vs 0.6929, t=-10.446, p=0.0005
+  GatedHybrid > QCAE: mean 0.3122 vs 0.2979, t=0.356, p=0.7398
+  GatedHybrid < Hybrid-QCAE-sum: mean 0.3122 vs 0.6753, t=-10.582, p=0.0005
+  GatedHybrid < Hybrid-QCAE-concat: mean 0.3122 vs 0.6568, t=-9.491, p=0.0007
+
+Total wall-clock time: 1710.4s. Saved to results/results_gated_hybrid.json

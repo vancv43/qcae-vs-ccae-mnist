@@ -1,0 +1,25 @@
+=== Step 1: search p x gate_dim x gate_init (seed=100 validation only) ===
+  p=1 gate_dim=scalar gate_init=0.05: val_ssim=0.7422 (epoch 120), 110.8s
+  p=1 gate_dim=scalar gate_init=0.1: val_ssim=0.7589 (epoch 85), 96.8s
+  p=1 gate_dim=vector gate_init=0.05: val_ssim=0.7609 (epoch 125), 80.6s
+  p=1 gate_dim=vector gate_init=0.1: val_ssim=0.7579 (epoch 90), 110.9s
+  p=2 gate_dim=scalar gate_init=0.05: val_ssim=0.7512 (epoch 110), 128.9s
+  p=2 gate_dim=scalar gate_init=0.1: val_ssim=0.7465 (epoch 105), 104.6s
+  p=2 gate_dim=vector gate_init=0.05: val_ssim=0.7519 (epoch 105), 112.7s
+  p=2 gate_dim=vector gate_init=0.1: val_ssim=0.7477 (epoch 120), 127.8s
+  -> best config: {'p_layers': 1, 'gate_dim': 'vector', 'gate_init': 0.05} (val_ssim=0.7609)
+
+=== Step 2: 5-seed confirmation of best config ===
+  seed=101: best_epoch=125, gate=0.0377, mean SSIM=0.6609, mean PSNR=15.35, train 72.1s
+  seed=102: best_epoch=90, gate=0.0415, mean SSIM=0.6479, mean PSNR=15.21, train 76.7s
+  seed=103: best_epoch=140, gate=0.0385, mean SSIM=0.6554, mean PSNR=15.18, train 140.9s
+  seed=104: best_epoch=120, gate=0.0363, mean SSIM=0.6984, mean PSNR=15.89, train 129.9s
+  seed=105: best_epoch=145, gate=0.0396, mean SSIM=0.6529, mean PSNR=15.30, train 108.2s
+
+=== Step 3: paired significance tests vs existing models (same 5 seeds) ===
+  GatedHybridV2 < CCAE: mean 0.6631 vs 0.6929, t=-2.338, p=0.0795
+  GatedHybridV2 > QCAE: mean 0.6631 vs 0.2979, t=32.287, p=0.0000
+  GatedHybridV2 < Hybrid-QCAE-sum: mean 0.6631 vs 0.6753, t=-1.736, p=0.1576
+  GatedHybridV2 > Hybrid-QCAE-concat: mean 0.6631 vs 0.6568, t=0.897, p=0.4204
+
+Total wall-clock time: 1412.8s. Saved to results/results_gated_hybrid_v2.json

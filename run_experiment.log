@@ -1,0 +1,24 @@
+train: (800, 28, 28), test: (200, 28, 28)
+
+=== Training CCAE ===
+  final train loss: 0.0205 (207.3s)
+  sigma=0.25: SSIM=0.7862 PSNR=17.38 dB
+  sigma=0.5: SSIM=0.7614 PSNR=17.04 dB
+  sigma=0.75: SSIM=0.6868 PSNR=15.93 dB
+  sigma=1.0: SSIM=0.6052 PSNR=14.97 dB
+
+=== Training QCAE ===
+  final train loss: 0.0258 (140.5s)
+  sigma=0.25: SSIM=0.2802 PSNR=10.90 dB
+  sigma=0.5: SSIM=0.2621 PSNR=10.64 dB
+  sigma=0.75: SSIM=0.2447 PSNR=10.49 dB
+  sigma=1.0: SSIM=0.2406 PSNR=10.26 dB
+
+=== Training Hybrid-QCAE ===
+  final train loss: 0.0204 (129.8s)
+  sigma=0.25: SSIM=0.7169 PSNR=16.13 dB
+  sigma=0.5: SSIM=0.6739 PSNR=15.41 dB
+  sigma=0.75: SSIM=0.5984 PSNR=14.04 dB
+  sigma=1.0: SSIM=0.4806 PSNR=12.63 dB
+
+Total wall-clock time: 478.9s. Results saved to results/results.json

@@ -1,0 +1,20 @@
+=== Step 1: fusion_hidden selection on validation data (seed=100) ===
+  fusion_hidden=4: best_val_ssim=0.7130 (epoch 145), 191.5s
+  fusion_hidden=8: best_val_ssim=0.7244 (epoch 100), 169.3s
+  fusion_hidden=16: best_val_ssim=0.7371 (epoch 150), 145.8s
+  -> selected fusion_hidden=16
+
+=== Step 2: 5-seed evaluation of HybridQCAEFusionMLP (fusion_hidden=16) ===
+  seed=101: best_epoch=135, mean SSIM=0.6574, mean PSNR=15.43, train 163.8s
+  seed=102: best_epoch=145, mean SSIM=0.6731, mean PSNR=15.51, train 238.5s
+  seed=103: best_epoch=90, mean SSIM=0.6760, mean PSNR=15.68, train 195.2s
+  seed=104: best_epoch=135, mean SSIM=0.6715, mean PSNR=15.68, train 201.0s
+  seed=105: best_epoch=150, mean SSIM=0.6348, mean PSNR=15.07, train 174.7s
+
+=== Step 3: paired significance tests vs existing models (same 5 seeds) ===
+  FusionMLP < CCAE: mean 0.6626 vs 0.6929, t=-3.827, p=0.0187
+  FusionMLP > QCAE: mean 0.6626 vs 0.2979, t=68.495, p=0.0000
+  FusionMLP < Hybrid-QCAE-sum: mean 0.6626 vs 0.6753, t=-1.320, p=0.2573
+  FusionMLP > Hybrid-QCAE-concat: mean 0.6626 vs 0.6568, t=0.468, p=0.6643
+
+Total wall-clock time: 1483.9s. Saved to results/results_fusion_mlp.json

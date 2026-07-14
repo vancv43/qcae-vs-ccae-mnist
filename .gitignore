@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Raw MNIST binary data (download separately, see README "Data setup")
+data/

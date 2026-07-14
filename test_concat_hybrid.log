@@ -1,0 +1,9 @@
+=== Training HybridQCAEConcat ===
+  final train loss: 0.0180 (128.2s)
+  sigma=0.25: SSIM=0.7188 PSNR=16.09 dB
+  sigma=0.5: SSIM=0.6895 PSNR=15.66 dB
+  sigma=0.75: SSIM=0.6013 PSNR=14.34 dB
+  sigma=1.0: SSIM=0.5127 PSNR=13.35 dB
+mean SSIM=0.6306 mean PSNR=14.86
+
+Total time: 128.5s
